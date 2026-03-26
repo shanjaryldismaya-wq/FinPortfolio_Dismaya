@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shan Jaryl Dismaya | Web Developer Portfolio</title>
+<meta name="description" content="Portfolio of Shan Jaryl Dismaya - Web Development Projects, Skills, and Contact Information">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for Social Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* -------- VARIABLES -------- */
+:root {
+  /* DARK MODE DEFAULTS */
+  --bg-color: linear-gradient(135deg,#020617,#0f172a);
+  --text-color: #e2e8f0;
+  --header-bg: rgba(2,6,23,0.8);
+  --section-title-color: #ffffff;
+  --hero-gradient: linear-gradient(90deg,#38bdf8,#22c55e);
+  --btn-bg-start: #38bdf8;
+  --btn-bg-end: #22c55e;
+  --btn-text: #020617;
+  --project-card-bg: linear-gradient(145deg,#020617,#1e293b);
+  --project-text: #e2e8f0;
+  --social-icon-color: #ffffff;
+}
+
+/* LIGHT MODE VARIABLES */
+body.light-mode {
+  --bg-color: #ffffff;
+  --text-color: #111827;
+  --header-bg: rgba(255,255,255,0.95);
+  --section-title-color: #111827;
+  --hero-gradient: linear-gradient(90deg,#38bdf8,#22c55e);
+  --btn-bg-start: #38bdf8;
+  --btn-bg-end: #22c55e;
+  --btn-text: #ffffff;
+  --project-card-bg: #1e293b;
+  --project-text: #ffffff;
+  --social-icon-color: #111827;
+}
+
+/* -------- GLOBAL STYLES -------- */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: all 0.4s ease;
+}
+
+a{text-decoration:none;}
+
+/* -------- HEADER -------- */
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 8%;background:var(--header-bg);
+  backdrop-filter:blur(10px);position:sticky;top:0;z-index:1000;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+header h3{font-weight:600;letter-spacing:1px}
+
+nav a{margin-left:25px;font-weight:500;color:var(--text-color);position:relative;transition:0.3s}
+nav a::after{content:"";position:absolute;width:0;height:2px;background:#38bdf8;left:0;bottom:-5px;transition:.3s}
+nav a:hover{color:#38bdf8}
+nav a:hover::after{width:100%}
+
+/* Mode toggle button */
+#mode-toggle{
+  padding:6px 10px; border:none; border-radius:6px;
+  cursor:pointer; font-weight:600;
+  background:#38bdf8; color:#020617; transition:0.3s;
+}
+
+/* -------- HERO -------- */
+.hero{
+  height:90vh; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;
+}
+
+.hero h1{
+  font-size:52px; font-weight:600; margin-bottom:10px;
+  background: var(--hero-gradient); -webkit-background-clip:text; color:transparent;
+}
+
+.hero p{opacity:.8;font-size:18px;margin-bottom:20px}
+
+/* Social icons in hero */
+.social-icons{
+  display:flex; gap:20px; justify-content:center; margin-top:15px;
+}
+.social-icons a{
+  font-size:32px;
+  color: var(--social-icon-color);
+  transition:0.3s;
+}
+.social-icons a:hover{color:#38bdf8}
+
+/*Resume */
+.resume-heading {font-size:22px;font-weight:600;margin-bottom:15px;color:var(--section-title-color);}
+.resume-item {margin-bottom:25px;}
+.resume-item ul {margin-top:10px;margin-left:20px;list-style-type: disc;}
+.resume-item ul li {margin-bottom:8px;opacity:0.85;}
+.skills-bars .bar {height:8px;background:rgba(255,255,255,0.1);border-radius:6px;margin-top:5px;}
+.skills-bars .fill {height:100%;background:#38bdf8;border-radius:6px;transition:0.5s;}
+body.light-mode .fill {background:#2563eb;}
+.resume-container a {color:#38bdf8;text-decoration:none;transition:.3s;}
+body.light-mode .resume-container a {color:#2563eb;}
+.resume-container a:hover {text-decoration:underline;}
+
+/* Button */
+.btn{
+  padding:14px 30px;
+  background: linear-gradient(90deg,var(--btn-bg-start),var(--btn-bg-end));
+  color: var(--btn-text); border-radius:30px;font-weight:600;
+  box-shadow:0 8px 25px rgba(56,189,248,0.3); transition:.3s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(56,189,248,0.5)}
+
+/* -------- SECTIONS -------- */
+section{padding:90px 8%}
+
+.section-title{text-align:center;margin-bottom:50px;font-size:34px;font-weight:600;color:var(--section-title-color)}
+
+.about p{max-width:700px;margin:auto;text-align:center;line-height:1.7;opacity:.9}
+
+.skills{display:flex;flex-wrap:wrap;justify-content:center;margin-top:30px;gap:12px}
+.skill{
+  background: #020617;border:1px solid rgba(255,255,255,0.08);
+  padding:10px 18px;border-radius:25px;font-size:14px;transition:.3s;color:#e2e8f0;
+}
+body.light-mode .skill{background:#38bdf8;color:#020617;}
+.skill:hover{background:#38bdf8;color:#020617}
+
+/* -------- PROJECT CARDS -------- */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.project-card{
+  background: var(--project-card-bg);
+  padding:25px; border-radius:16px; transition:.4s; border:1px solid rgba(255,255,255,0.05);
+  position:relative; overflow:hidden;
+}
+.project-card::before{
+  content:""; position:absolute; top:0; left:-100%; width:100%; height:100%;
+  background:linear-gradient(120deg,transparent,rgba(56,189,248,0.2),transparent); transition:.6s;
+}
+.project-card:hover::before{left:100%}
+.project-card:hover{transform:translateY(-8px) scale(1.02)}
+
+.project-card h3,.project-card p{color:var(--project-text)}
+
+.project-links a{
+  display:inline-block;margin-right:10px;margin-top:10px;padding:8px 14px;border-radius:6px;
+  background:#020617;color:#38bdf8;font-size:13px;border:1px solid rgba(56,189,248,0.3);transition:.3s;
+}
+body.light-mode .project-links a{background:#38bdf8;color:#020617;border:1px solid rgba(0,0,0,0.2);}
+.project-links a:hover{background:#38bdf8;color:#020617}
+
+/* -------- CONTACT -------- */
+.contact-container{max-width:520px;margin:auto}
+
+form{display:flex;flex-direction:column;gap:15px}
+input,textarea{
+  padding:12px;border:none;border-radius:8px;
+  background:#020617;color:#e2e8f0;border:1px solid rgba(255,255,255,0.05);
+  transition:0.3s;
+}
+body.light-mode input,body.light-mode textarea{
+  background:#f5f5f5;color:#111827;border:1px solid rgba(0,0,0,0.1);
+}
+input:focus,textarea:focus{outline:none;border:1px solid #38bdf8}
+
+button{
+  background: linear-gradient(90deg,var(--btn-bg-start),var(--btn-bg-end));
+  border:none;padding:12px;border-radius:8px;font-weight:600;cursor:pointer;transition:.3s;
+}
+button:hover{transform:translateY(-2px)}
+
+/* -------- FOOTER -------- */
+footer{text-align:center;padding:30px;background:#020617;margin-top:40px;font-size:14px;border-top:1px solid rgba(255,255,255,0.05)}
+body.light-mode footer{background:#f5f5f5;color:#111827;border-top:1px solid rgba(0,0,0,0.1)}
+
+/* -------- MEDIA -------- */
+@media(max-width:768px){
+.hero h1{font-size:36px}
+nav a{margin-left:15px}
+.social-icons a{font-size:28px}
+#mode-toggle{padding:5px 8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:10px">
+    <img src="logo.png" alt="Dismaya Logo" style="width:40px;height:40px">
+    <h3>Dismaya</h3>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#resume">Resume</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button id="mode-toggle">🌙</button>
+</header>
+
+<section id="home" class="hero">
+  <img src="Dismaya.JPG" alt="Dismaya Logo" style="width:120px;margin-bottom:20px">
+  <h1>Shan Jaryl Dismaya</h1>
+  <p>Front-End Developer focused on building responsive, user-centered, and visually engaging web applications.</p>
+
+  <!-- Social Icons -->
+  <div class="social-icons">
+    <a href="https://github.com/shanjaryldismaya-wq" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/shndsmya" target="_blank"><i class="fab fa-instagram"></i></a>
+  </div>
+
+  <a class="btn" href="#projects">View My Projects</a>
+</section>
+
+<section id="about" class="about">
+  <h2 class="section-title">About Me</h2>
+  <p>
+    I am a front-end developer dedicated to creating modern, responsive, and user-friendly web experiences. My focus is on transforming ideas into clean, functional interfaces using best practices in HTML, CSS, and emerging web technologies.
+    <br><br>
+    Building real-world projects, exploring UI/UX principles, and following industry standards to ensure high-quality digital solutions.
+    <br><br>
+    A professional front-end developer who delivers efficient, accessible, and visually polished web applications for real users and businesses.
+  </p>
+
+  <div class="skills">
+    <span class="skill">HTML</span>
+    <span class="skill">CSS</span>
+    <span class="skill">JavaScript</span>
+    <span class="skill">Responsive Design</span>
+    <span class="skill">GitHub</span>
+  </div>
+</section>
+
+<section id="resume" style="padding:90px 8%; background:var(--resume-bg);">
+  <h2 class="section-title">Resume</h2>
+
+  <div class="resume-container" style="max-width:900px;margin:auto;display:flex;flex-direction:column;gap:40px;">
+
+    <!-- Education -->
+    <div class="resume-section">
+      <h3 class="resume-heading">Education</h3>
+      <div class="resume-item">
+        <p><strong>HOLY ANGEL UNIVERSITY</strong></p>
+        <p>Focused on Web Development, particularly Front-End Development (HTML, CSS, JavaScript).</p>
+        <p>Learning responsive design, UI/UX principles, and building real-world projects.</p>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="resume-section">
+      <h3 class="resume-heading">Skills</h3>
+      <div class="skills-bars" style="display:flex;flex-wrap:wrap;gap:15px;">
+        <div class="skill-bar" style="flex:1; min-width:150px;">
+          <p>HTML</p>
+          <div class="bar"><div class="fill" style="width:95%;"></div></div>
+        </div>
+        <div class="skill-bar" style="flex:1; min-width:150px;">
+          <p>CSS</p>
+          <div class="bar"><div class="fill" style="width:90%;"></div></div>
+        </div>
+        <div class="skill-bar" style="flex:1; min-width:150px;">
+          <p>JavaScript</p>
+          <div class="bar"><div class="fill" style="width:85%;"></div></div>
+        </div>
+        <div class="skill-bar" style="flex:1; min-width:150px;">
+          <p>Responsive Design</p>
+          <div class="bar"><div class="fill" style="width:90%;"></div></div>
+        </div>
+        <div class="skill-bar" style="flex:1; min-width:150px;">
+          <p>Git & GitHub</p>
+          <div class="bar"><div class="fill" style="width:80%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="resume-section">
+      <h3 class="resume-heading">Experience & Projects</h3>
+      <div class="resume-item">
+        <p><strong>Mini Shop E-Commerce</strong> – Built a fully functional e-commerce site.</p>
+        <ul>
+          <li>Implemented product listing, shopping cart UI, and responsive design.</li>
+          <li>Live Demo: <a href="https://minishopdismaya.netlify.app/" target="_blank">Click here</a></li>
+        </ul>
+      </div>
+      <div class="resume-item">
+        <p><strong>Admin Dashboard System</strong> – Created an admin panel interface for managing data.</p>
+        <ul>
+          <li>Designed clean UI for system overview and data management.</li>
+          <li>Live Demo: <a href="https://adminsystemdismaya.netlify.app/" target="_blank">Click here</a></li>
+        </ul>
+      </div>
+      <div class="resume-item">
+        <p><strong>Personal Blog Website</strong> – Developed a blog platform for content publishing.</p>
+        <ul>
+          <li>Implemented post creation, reading, and commenting features.</li>
+          <li>Live Demo: <a href="https://dismayablog.netlify.app/" target="_blank">Click here</a></li>
+        </ul>
+      </div>
+      <div class="resume-item">
+        <p><strong>Ticket Booking Wireframe</strong> – Designed an interface for online ticket booking.</p>
+        <ul>
+          <li>Figma prototype including seat selection and payment flow.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="resume-section">
+      <h3 class="resume-heading">Contact</h3>
+      <p>Email: <a href="mailto:shanajaryldismaya@gmail.com">shanajaryldismaya@gmail.com</a></p>
+      <p>GitHub: <a href="https://github.com/shanjaryldismaya-wq" target="_blank">shanjaryldismaya-wq</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/shndsmya" target="_blank">@shndsmya</a></p>
+      <p>Facebook: <a href="https://www.facebook.com/" target="_blank">Shan Jaryl Dismaya</a></p>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <h3>Mini Shop E-Commerce</h3>
+      <p><strong>Description:</strong> A simple e-commerce website with product listing and shopping UI.</p>
+      <div class="project-links">
+        <a href="https://minishopdismaya.netlify.app/" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h3>Admin Dashboard System</h3>
+      <p><strong>Description:</strong> Admin panel interface for managing data and system overview.</p>
+      <div class="project-links">
+        <a href="https://adminsystemdismaya.netlify.app/" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h3>Personal Blog Website</h3>
+      <p><strong>Description:</strong> A blog platform for publishing posts and content articles.</p>
+      <div class="project-links">
+        <a href="https://dismayablog.netlify.app/" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h3>Music Player Web App</h3>
+      <p><strong>Description:</strong> A music web application with player controls and UI interface.</p>
+      <div class="project-links">
+        <a href="https://musicdismaya.netlify.app/" target="_blank">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <h3>Ticket Booking Web Wireframe</h3>
+      <p><strong>Description:</strong> Interface wireframe for an online ticket booking platform including seat selection and payment flow.</p>
+      <p><strong>Technologies:</strong> Figma, UI/UX Design</p>
+      <div class="project-links">
+        <a href="https://ticketingdismaya.netlify.app/" target="_blank">Live Demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-container">
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p style="margin-top:20px;text-align:center">
+      Email: shanjaryldismaya@gmail.com
+      <br>
+      GitHub: https://github.com/shanjaryldismaya-wq
+      <br>
+      Instagram: @shndsmya
+      <br>
+      Facebook: Shan Jaryl Dismaya
+    </p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Shan Jaryl Dismaya — Web Portfolio
+</footer>
+
+<!-- -------- LIGHT/DARK MODE SCRIPT -------- -->
+<script>
+const toggleBtn = document.getElementById('mode-toggle');
+toggleBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light-mode');
+
+  if(document.body.classList.contains('light-mode')){
+    toggleBtn.textContent = '🌙';
+  } else {
+    toggleBtn.textContent = '☀️';
+  }
+});
+</script>
+
+</body>
+</html>
